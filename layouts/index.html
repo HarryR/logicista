@@ -1,0 +1,37 @@
+{{ define "main" }}
+<div class="posts">
+    {{ range (sort (where site.RegularPages "Section" "posts") "Date" "desc") }}
+        {{ if eq .Params.posttype "post" }}
+            <article class="post" itemprop="blogPost" itemscope itemtype="http://schema.org/BlogPosting">
+                <header class="header">
+                    <a itemprop="url" href="{{ .RelPermalink }}">
+                        <img itemprop="image" src="{{ .Params.coverimage }}" />
+                    </a>
+                    <h2 itemprop="headline"><span>{{ .Title }}</span></h2>
+                </header><!-- .header -->
+
+                <div class="content">
+                    {{ $first := printf "%s</p>" (index (split .Content "</p>") 0) }}
+                    <span itemprop="description">{{ $first | safeHTML }}</span>
+
+                    <a class="button" href="{{ .RelPermalink }}">Continue Reading &#9656;</a>
+                </div><!-- .content -->
+            </article><!-- .post -->
+        {{ else if eq .Params.posttype "quote" }}
+            {{ $author := .Params.author }}
+            <article class="quote" itemscope itemtype="http://schema.org/WebPageElement">
+                <span itemprop="text">{{ .Content }}</span>
+                {{ with .Params.link }}
+                <a itemprop="creator" href="{{ . }}" class="author">
+                    &mdash; {{ $author }}
+                </a>
+                {{ else }}
+                <div class="author" itemprop="creator">
+                    &mdash; {{ $author }}
+                </div>
+                {{ end }}
+            </article>
+        {{ end }}
+    {{ end }}
+</div>
+{{ end }}

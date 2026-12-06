@@ -1,0 +1,32 @@
+baseURL = "https://www.logicista.com/"
+locale = "en-gb"
+title = "Logicista"
+enableRobotsTXT = false  # robots.txt is a static file
+buildFuture = true       # build posts dated in the future (e.g. today-dated pieces)
+
+# Emit relative URLs so the site is host-/path-independent.
+relativeURLs = true
+canonifyURLs = false
+
+# Preserve the old Jekyll URLs:  /:year/<filename-slug>
+[permalinks]
+  posts = "/:year/:slug/"
+
+# The old site had no category/tag pages; disable the default taxonomies.
+[taxonomies]
+
+[author]
+  name = "Harry Roberts"
+
+[params]
+  keywords = []
+
+# Jekyll excerpt_separator was "\n"; Hugo summaries are handled per-template.
+[markup.goldmark.renderer]
+  unsafe = true   # allow raw HTML in Markdown (old posts rely on it)
+
+[markup.highlight]
+  noClasses = false
+
+# Don't emit Hugo's own taxonomy term pages we don't template
+disableKinds = ["taxonomy", "term"]

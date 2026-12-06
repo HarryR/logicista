@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{ if eq .Params.posttype "quote" }}
+    {{ $author := .Params.author }}
+    <article class="quote" itemprop="blogPost" itemscope itemtype="http://schema.org/WebPageElement">
+        <span itemprop="text">{{ .Content }}</span>
+        {{ with .Params.link }}
+        <a itemprop="creator" href="{{ . }}" class="author">
+            &mdash; {{ $author }}
+        </a>
+        {{ else }}
+        <div class="author" itemprop="creator">
+            &mdash; {{ $author }}
+        </div>
+        {{ end }}
+    </article>
+{{ else }}
+    <article class="post" itemprop="blogPost" itemscope itemtype="http://schema.org/BlogPosting">
+        <header class="header">
+            <a href="{{ .RelPermalink }}">
+                <img itemprop="image" src="{{ .Params.coverimage }}" alt="{{ .Params.covertitle }}" />
+            </a>
+            <h1 itemprop="headline"><span>{{ .Title }}</span></h1>
+        </header><!-- .header -->
+
+        <div class="content" itemprop="articleBody">
+            {{ .Content }}
+        </div><!-- .content -->
+    </article><!-- .post -->
+{{ end }}
+{{ end }}

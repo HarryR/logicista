@@ -1,1 +1,7 @@
+# Jekyll (legacy)
 _site/*
+
+# Hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
